@@ -137,6 +137,14 @@ would run first:
 DATABASE_URL="<production url>" npx prisma migrate status
 ```
 
+**One exception:** `20261225000000_add_user_upi_qr` is also applied by the
+server itself on startup (`src/lib/schema-bootstrap.ts`), because production's
+security group did not admit a workstation when it shipped. It is idempotent,
+runs under an advisory lock, and records itself in `_prisma_migrations` with
+Prisma's checksum, so `migrate deploy` afterwards is a no-op. Once production
+has the column, delete that file and its call in `src/instrumentation-node.ts`.
+Do not copy the pattern for other migrations.
+
 Do not run `npm run db:seed` against production. It creates demo accounts,
 including one with a known password.
 

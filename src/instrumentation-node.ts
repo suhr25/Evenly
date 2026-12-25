@@ -15,6 +15,18 @@ loadDeployedEnv();
 assertProductionEnv();
 
 /**
+ * Startup work that must finish before the first request. Imported
+ * dynamically because @/lib/prisma reads DATABASE_URL when it loads, which
+ * has to happen after loadDeployedEnv above. Awaited by register() in
+ * src/instrumentation.ts; never rejects.
+ */
+export const startupTasks: Promise<void> = import("@/lib/schema-bootstrap")
+  .then((m) => m.ensureUpiQrColumn())
+  .catch((err) => {
+    console.error("[startup] schema bootstrap failed to load:", err);
+  });
+
+/**
  * Makes sure the deployed environment is loaded before anything reads it.
  *
  * Next loads env files from the project root while constructing the server, so
