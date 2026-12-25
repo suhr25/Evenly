@@ -42,7 +42,7 @@ export function AddMemberDialog({ groupId }: { groupId: string }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" className="h-9 sm:h-7">
             <UserPlus className="size-4" aria-hidden />
             Add member
           </Button>

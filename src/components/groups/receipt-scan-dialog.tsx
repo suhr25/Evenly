@@ -225,7 +225,7 @@ export function ReceiptScanDialog({ groupId, members, currency }: ReceiptScanDia
     >
       <DialogTrigger
         render={
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" className="h-10 sm:h-7">
             <ReceiptIcon className="size-4" aria-hidden />
             Scan receipt
           </Button>

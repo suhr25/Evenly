@@ -44,12 +44,12 @@ export function GroupHeader({ group }: { group: GroupDetail }) {
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-muted text-2xl">
           {group.icon}
         </div>
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{group.name}</h1>
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{group.name}</h1>
           <p className="text-sm text-muted-foreground">
             {group.members.filter((m) => m.isActive).length} member
             {group.members.filter((m) => m.isActive).length === 1 ? "" : "s"}
@@ -60,7 +60,7 @@ export function GroupHeader({ group }: { group: GroupDetail }) {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="ghost" size="icon" aria-label="Group options">
+            <Button variant="ghost" size="icon" className="size-10 shrink-0 sm:size-8" aria-label="Group options">
               <MoreVertical className="size-4" aria-hidden />
             </Button>
           }

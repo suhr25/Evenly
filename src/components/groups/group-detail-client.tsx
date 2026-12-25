@@ -16,6 +16,7 @@ import { RecordSettlementDialog } from "@/components/groups/record-settlement-di
 import { SettlementHistory } from "@/components/groups/settlement-history";
 import { SuggestedSettlements } from "@/components/groups/suggested-settlements";
 import { ReceiptScanDialog } from "@/components/groups/receipt-scan-dialog";
+import { UpiQrReminder } from "@/components/groups/upi-qr-reminder";
 import { useGroupDetail } from "@/hooks/use-groups";
 import { useGroupExpenses } from "@/hooks/use-group-expenses";
 import type { GroupExpenseDTO } from "@/hooks/use-group-expenses";
@@ -57,12 +58,14 @@ export function GroupDetailClient({ groupId, currency }: { groupId: string; curr
     setExpenseDialogOpen(true);
   }
 
+  const me = group.members.find((m) => m.isYou);
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
       <GroupHeader group={group} />
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
           <CardTitle>Members</CardTitle>
           <AddMemberDialog groupId={groupId} />
         </CardHeader>
@@ -72,15 +75,15 @@ export function GroupDetailClient({ groupId, currency }: { groupId: string; curr
       </Card>
 
       <Tabs defaultValue="expenses">
-        <TabsList>
-          <TabsTrigger value="expenses">Expenses</TabsTrigger>
-          <TabsTrigger value="balances">Balances</TabsTrigger>
+        <TabsList className="h-11! w-full sm:h-8! sm:w-fit">
+          <TabsTrigger value="expenses" className="sm:px-3">Expenses</TabsTrigger>
+          <TabsTrigger value="balances" className="sm:px-3">Balances</TabsTrigger>
         </TabsList>
 
         <TabsContent value="expenses" className="flex flex-col gap-4">
-          <div className="flex justify-end gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
             <ReceiptScanDialog groupId={groupId} members={group.members} currency={currency} />
-            <Button onClick={openCreateExpense}>
+            <Button onClick={openCreateExpense} className="h-10 sm:h-8">
               <Plus className="size-4" aria-hidden />
               Add expense
             </Button>
@@ -95,8 +98,10 @@ export function GroupDetailClient({ groupId, currency }: { groupId: string; curr
           />
         </TabsContent>
 
-        <TabsContent value="balances" className="flex flex-col gap-6">
-          <div className="flex items-center justify-between">
+        <TabsContent value="balances" className="flex flex-col gap-5 sm:gap-6">
+          <UpiQrReminder me={me} currency={currency} />
+
+          <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium text-muted-foreground">Current balances</h2>
             <RecordSettlementDialog groupId={groupId} members={group.members} />
           </div>
@@ -107,7 +112,8 @@ export function GroupDetailClient({ groupId, currency }: { groupId: string; curr
             groupName={group.name}
             suggestions={group.suggestedSettlements}
             currency={currency}
-            currentMemberId={group.members.find((m) => m.isYou)?.id ?? null}
+            currentMemberId={me?.id ?? null}
+            youHaveQr={Boolean(me?.upiQrUrl)}
           />
 
           <div>

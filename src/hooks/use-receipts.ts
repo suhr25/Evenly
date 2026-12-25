@@ -66,6 +66,9 @@ export function useConfirmReceipt(groupId: string) {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["groups", groupId] });
+      // The groups list and the cross-group overview change too.
+      queryClient.invalidateQueries({ queryKey: ["groups"], exact: true });
+      queryClient.invalidateQueries({ queryKey: ["groups", "overview"] });
     },
   });
 }
