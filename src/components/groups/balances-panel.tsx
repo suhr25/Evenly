@@ -15,8 +15,8 @@ export function BalancesPanel({ members, currency }: { members: GroupMemberDTO[]
             <Avatar className="size-8">
               <AvatarFallback>{member.name.slice(0, 2).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <p className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-sm font-medium">
-              {member.name}
+            <p className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium">
+              <span className="truncate">{member.name}</span>
               {member.isYou && (
                 <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
                   You

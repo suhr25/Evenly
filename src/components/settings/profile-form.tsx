@@ -113,7 +113,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
               Lets friends pay you back directly via PhonePe, Paytm, or GPay from a settlement.
             </p>
           </div>
-          <Button type="submit" disabled={loading} className="w-fit">
+          <Button type="submit" disabled={loading} className="h-10 w-full sm:h-8 sm:w-fit">
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden />}
             Save changes
           </Button>

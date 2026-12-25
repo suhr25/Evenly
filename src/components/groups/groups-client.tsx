@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { GroupCard } from "@/components/groups/group-card";
 import { CreateGroupDialog } from "@/components/groups/create-group-dialog";
+import { GroupsOverviewCard } from "@/components/groups/groups-overview-card";
 import { useGroups } from "@/hooks/use-groups";
 
 export function GroupsClient({ currency }: { currency: string }) {
@@ -12,20 +13,22 @@ export function GroupsClient({ currency }: { currency: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
-        <div>
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
           <h1 className="workspace-title">Groups</h1>
           <p className="text-sm text-muted-foreground">Split expenses with friends, roommates, or a trip.</p>
         </div>
         <CreateGroupDialog
           trigger={
-            <Button>
+            <Button className="h-10 shrink-0 px-3.5 sm:h-9">
               <Plus className="size-4" aria-hidden />
               New group
             </Button>
           }
         />
       </div>
+
+      <GroupsOverviewCard currency={currency} />
 
       {isLoading ? (
         <div className="flex flex-col gap-3">
@@ -53,6 +56,7 @@ export function GroupsClient({ currency }: { currency: string }) {
         </div>
       ) : (
         <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">Your groups</h2>
           {groups.map((group) => (
             <GroupCard key={group.id} group={group} currency={currency} />
           ))}

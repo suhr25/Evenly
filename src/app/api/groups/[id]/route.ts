@@ -4,6 +4,7 @@ import { apiSuccess, ApiError, withErrorHandling } from "@/lib/api-response";
 import { computeGroupBalances, requireGroupMembership } from "@/lib/data/groups";
 import { prisma } from "@/lib/prisma";
 import { simplifyDebts } from "@/lib/settlement";
+import { upiQrUrl } from "@/lib/upi-qr";
 import { updateGroupSchema } from "@/lib/validations/group";
 
 export const GET = withErrorHandling(
@@ -19,7 +20,7 @@ export const GET = withErrorHandling(
       include: {
         members: {
           orderBy: { joinedAt: "asc" },
-          include: { user: { select: { phone: true, upiId: true } } },
+          include: { user: { select: { phone: true, upiId: true, upiQrKey: true } } },
         },
       },
     });
@@ -29,6 +30,9 @@ export const GET = withErrorHandling(
     const nameByMember = new Map(group.members.map((m) => [m.id, m.name]));
     const phoneByMember = new Map(group.members.map((m) => [m.id, m.phone ?? m.user?.phone ?? null]));
     const upiIdByMember = new Map(group.members.map((m) => [m.id, m.user?.upiId ?? null]));
+    const upiQrUrlByMember = new Map(
+      group.members.map((m) => [m.id, upiQrUrl(m.userId, m.user?.upiQrKey)])
+    );
 
     const suggestedSettlements = simplifyDebts(
       balances.map((b) => ({ memberId: b.memberId, netBalance: b.netBalance }))
@@ -39,6 +43,7 @@ export const GET = withErrorHandling(
       toMemberId: t.toMemberId,
       toName: nameByMember.get(t.toMemberId) ?? "",
       toUpiId: upiIdByMember.get(t.toMemberId) ?? null,
+      toUpiQrUrl: upiQrUrlByMember.get(t.toMemberId) ?? null,
       amount: t.amount,
     }));
 
@@ -54,6 +59,7 @@ export const GET = withErrorHandling(
         email: m.email,
         phone: m.phone ?? m.user?.phone ?? null,
         upiId: m.user?.upiId ?? null,
+        upiQrUrl: upiQrUrlByMember.get(m.id) ?? null,
         userId: m.userId,
         isActive: m.isActive,
         isYou: m.userId === session.user.id,

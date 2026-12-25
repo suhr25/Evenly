@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { ChevronLeft, ChevronRight, Pencil, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -16,6 +16,12 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCategoryIcon } from "@/lib/category-icons";
 import { formatMoney } from "@/lib/money";
@@ -77,7 +83,7 @@ export function GroupExpenseList({ groupId, data, isLoading, currency, onEdit, o
         {data.expenses.map((expense) => {
           const Icon = getCategoryIcon(expense.category.icon);
           return (
-            <li key={expense.id} className="flex items-center gap-3 p-3 sm:p-4">
+            <li key={expense.id} className="flex items-center gap-3 py-3 pr-1.5 pl-3 sm:p-4">
               <div
                 className="flex size-10 shrink-0 items-center justify-center rounded-full"
                 style={{ backgroundColor: `color-mix(in oklch, ${expense.category.color} 15%, transparent)` }}
@@ -94,7 +100,27 @@ export function GroupExpenseList({ groupId, data, isLoading, currency, onEdit, o
                 </p>
               </div>
               <p className="shrink-0 tabular-nums font-medium">{formatMoney(expense.amount, currency)}</p>
-              <div className="flex shrink-0 items-center gap-1">
+              {/* Phones: one roomy menu button instead of two tiny icons. */}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button variant="ghost" size="icon" className="size-10 shrink-0 sm:hidden" aria-label="Expense options">
+                      <MoreVertical className="size-4" aria-hidden />
+                    </Button>
+                  }
+                />
+                <DropdownMenuContent align="end" className="w-40">
+                  <DropdownMenuItem className="min-h-10" onClick={() => onEdit(expense)}>
+                    <Pencil className="size-4" aria-hidden />
+                    Edit
+                  </DropdownMenuItem>
+                  <DropdownMenuItem variant="destructive" className="min-h-10" onClick={() => setPendingDelete(expense)}>
+                    <Trash2 className="size-4" aria-hidden />
+                    Delete
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <div className="hidden shrink-0 items-center gap-1 sm:flex">
                 <Button variant="ghost" size="icon-sm" aria-label="Edit expense" onClick={() => onEdit(expense)}>
                   <Pencil className="size-4" aria-hidden />
                 </Button>
@@ -113,18 +139,19 @@ export function GroupExpenseList({ groupId, data, isLoading, currency, onEdit, o
       </ul>
 
       {data.totalPages > 1 && (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-between">
           <p className="text-sm text-muted-foreground">
             Page {data.page} of {data.totalPages} · {data.total} expenses
           </p>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={data.page <= 1} onClick={() => onPageChange(data.page - 1)}>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <Button variant="outline" size="sm" className="h-10 sm:h-7" disabled={data.page <= 1} onClick={() => onPageChange(data.page - 1)}>
               <ChevronLeft className="size-4" aria-hidden />
               Previous
             </Button>
             <Button
               variant="outline"
               size="sm"
+              className="h-10 sm:h-7"
               disabled={data.page >= data.totalPages}
               onClick={() => onPageChange(data.page + 1)}
             >

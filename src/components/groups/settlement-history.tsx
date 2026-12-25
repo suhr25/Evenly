@@ -26,12 +26,12 @@ export function SettlementHistory({ groupId, currency }: { groupId: string; curr
   return (
     <ul className="flex flex-col divide-y rounded-lg border">
       {settlements.map((s) => (
-        <li key={s.id} className="flex items-center gap-3 p-3 text-sm">
-          <span className="font-medium">{s.from.name}</span>
-          <ArrowRight className="size-3.5 text-muted-foreground" aria-hidden />
-          <span className="font-medium">{s.to.name}</span>
-          <span className="ml-auto tabular-nums">{formatMoney(s.amount, currency)}</span>
-          <span className="w-20 shrink-0 text-right text-xs text-muted-foreground">
+        <li key={s.id} className="flex items-center gap-2 p-3 text-sm sm:gap-3">
+          <span className="min-w-0 truncate font-medium">{s.from.name}</span>
+          <ArrowRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="min-w-0 truncate font-medium">{s.to.name}</span>
+          <span className="ml-auto shrink-0 tabular-nums">{formatMoney(s.amount, currency)}</span>
+          <span className="w-12 shrink-0 text-right text-xs text-muted-foreground sm:w-20">
             {format(new Date(s.settledAt), "MMM d")}
           </span>
         </li>

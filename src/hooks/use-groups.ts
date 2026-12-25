@@ -14,6 +14,8 @@ export interface GroupMemberDTO {
   email: string | null;
   phone: string | null;
   upiId: string | null;
+  /** Where to load this member's UPI QR image from, if they've uploaded one. */
+  upiQrUrl: string | null;
   userId: string | null;
   isActive: boolean;
   isYou: boolean;
@@ -27,6 +29,7 @@ export interface SuggestedSettlement {
   toMemberId: string;
   toName: string;
   toUpiId: string | null;
+  toUpiQrUrl: string | null;
   amount: string;
 }
 
@@ -40,6 +43,22 @@ export interface GroupDetail {
   suggestedSettlements: SuggestedSettlement[];
 }
 
+export interface GroupsOverviewPerson {
+  key: string;
+  name: string;
+  /** Positive: they owe you overall. Negative: you owe them overall. */
+  net: string;
+  groups: { groupId: string; groupName: string; groupIcon: string; amount: string }[];
+}
+
+export interface GroupsOverview {
+  toReceive: string;
+  toPay: string;
+  net: string;
+  groupCount: number;
+  people: GroupsOverviewPerson[];
+}
+
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   const body = await res.json();
@@ -51,6 +70,13 @@ export function useGroups() {
   return useQuery({
     queryKey: ["groups"],
     queryFn: () => fetchJson<GroupSummary[]>("/api/groups"),
+  });
+}
+
+export function useGroupsOverview() {
+  return useQuery({
+    queryKey: ["groups", "overview"],
+    queryFn: () => fetchJson<GroupsOverview>("/api/groups/overview"),
   });
 }
 

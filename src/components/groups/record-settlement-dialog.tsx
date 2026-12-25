@@ -68,7 +68,7 @@ export function RecordSettlementDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" className="h-10 sm:h-7">
             <HandCoins className="size-4" aria-hidden />
             Record payment
           </Button>

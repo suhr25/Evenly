@@ -69,7 +69,7 @@ export function useCreateGroupExpense(groupId: string) {
         body: JSON.stringify(input),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["groups", groupId] });
+      queryClient.invalidateQueries({ queryKey: ["groups"] });
     },
   });
 }
@@ -84,7 +84,7 @@ export function useUpdateGroupExpense(groupId: string) {
         body: JSON.stringify(input),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["groups", groupId] });
+      queryClient.invalidateQueries({ queryKey: ["groups"] });
     },
   });
 }
@@ -95,7 +95,7 @@ export function useDeleteGroupExpense(groupId: string) {
     mutationFn: (expenseId: string) =>
       fetchJson(`/api/groups/${groupId}/expenses/${expenseId}`, { method: "DELETE" }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["groups", groupId] });
+      queryClient.invalidateQueries({ queryKey: ["groups"] });
     },
   });
 }

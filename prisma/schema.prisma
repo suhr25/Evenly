@@ -15,6 +15,8 @@ model User {
   email         String    @unique
   phone         String?
   upiId         String?
+  /// Storage key of the UPI QR image this user uploaded so friends can scan to pay them.
+  upiQrKey      String?
   emailVerified DateTime?
   image         String?
   passwordHash  String?
